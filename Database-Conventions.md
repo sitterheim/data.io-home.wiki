@@ -2,8 +2,8 @@ Here's the conventions that data.io recommends when working with row-based data 
 
 # Naming Guidelines
 General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers**, ideally conforming to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
-* Good examples: `GameData`, `NPC`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
-* Bad examples: `DATA for my game`, `world-wide`, `BusinessesSuccess%`, `peoples`, `2022data`, `I%$#§!hateSQL`, `UserAccount_Log`
+* Good examples: `GameData`, `Npc`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
+* Bad examples: `DATA for my game`, `NPC`, `Inventory-Item`, `BusinessesSuccess%`, `peoples`, `2022data`, `I%$#§!hateSQL`, `UserAccount_Log`
 
 Tables/Columns:
 * **PRIMARY KEY** column is named **Id**
