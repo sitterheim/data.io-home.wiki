@@ -7,7 +7,7 @@ General: use only **singular nouns** in **pascal-case** that are **valid C# iden
 
 Tables/Columns:
 * **PRIMARY KEY** column is named **Id**
-* **FOREIGN KEY** columns are named **<ForeignTableName>Id** (example: "SpellBookPageId")
+* **FOREIGN KEY** columns are named **{ForeignTableName}Id** (example: "SpellBookPageId")
 * JOIN Tables (many-to-many): have exactly two columns, both being FOREIGN KEY 
  * => in C# these FKs will each become a List<ForeignTableName> in their respective foreign table's classes
 
