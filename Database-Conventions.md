@@ -9,9 +9,9 @@ General: use only **singular nouns** in **pascal-case** that are **valid C# iden
 Tables/Columns:
 * **PRIMARY KEY** column is named **Id** (configurable, since it's hotly debated)
 * **FOREIGN KEY** columns are named **{ForeignTableName}Id** (example: "SpellBookPageId")
-* Junction/Association/Join/XRef/... Table setup for many-to-many relation:
- * has two columns, both form a PRIMARY KEY CONSTRAINT, each is a FOREIGN KEY to another table (either the same or two separate tables)
- * => in C# these FKs will each become a `List<ForeignTableName>` in their respective foreign table's classes, and no class is generated for the junction table itself since junctions don't need a C# representation other than the two Lists "pointing to each other's types"
+* **Many-to-Many** Junction/Association/Join/XRef/... table setup:
+  * has two columns, both form a PRIMARY KEY CONSTRAINT, each is a FOREIGN KEY to another table (either the same or two separate tables)
+  * => in C# these FKs will each become a `List<ForeignTableName>` in their respective foreign table's classes, and no class is generated for the junction table itself since junctions don't need a C# representation other than the two Lists "pointing to each other's types"
 
 # Generating SQL from CSharp Scripts
 
