@@ -19,7 +19,7 @@ Generating SQL from C# adheres to these rules:
 * two tables T1 and T2, each having a field of either type `List<T1>` and `List<T2>` form a many-to-many relationship
  * in SQL this creates a junction (associative, join, xref, ..) table which contains only two columns forming a PRIMARY KEY CONSTRAINT and both being FOREIGN KEY to the respective table's Id columns
 
-# Naming Guidelines
+# Database Naming Guidelines
 General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers**, ideally conforming to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
 * Good examples: `GameData`, `Npc`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
 * Bad examples: `DATA for my game`, `NPC`, `Inventory-Item`, `BusinessesSuccess%`, `_peoples`, `2022data`, `I%$#§!hateSQL`
