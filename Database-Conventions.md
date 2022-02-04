@@ -4,7 +4,7 @@ Here's the conventions that data.io recommends when working with row-based data 
 # Database Naming Guidelines
 General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers**, ideally conforming to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
 * Good examples: `GameData`, `Npc`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
-* Bad examples: `DATA for my game`, `NPC`, `Inventory-Item`, `BusinessesSuccess%`, `_peoples`, `2022data`, `I%$#§!hateSQL`
+* Bad examples: `DATA for my game`, `NPCs`, `Inventory-Item`, `BusinessesSuccess%`, `_peoples`, `2022data`, `I%$#§!hateSQL`
 
 Tables/Columns:
 * **PRIMARY KEY** column is named **Id** (configurable, since it's hotly debated)
