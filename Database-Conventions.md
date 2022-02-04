@@ -2,7 +2,7 @@ Here's the conventions that data.io recommends when working with row-based data 
 
 
 # Database Naming Guidelines
-General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers**, ideally conforming to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
+General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers** for Database (file), Table and Column names. Best to conform to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
 * Good examples: `GameData`, `Npc`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
 * Bad examples: `DATA for my game`, `NPCs`, `Inventory-Item`, `BusinessesSuccess%`, `_peoples`, `2022data`, `I%$#§!hateSQL`
 
