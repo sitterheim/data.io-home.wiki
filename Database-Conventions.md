@@ -1,6 +1,19 @@
 Here's the conventions that data.io recommends when working with row-based data / databases.
 
-# Generating SQL from C# Classes
+
+# Database Naming Guidelines
+General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers**, ideally conforming to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
+* Good examples: `GameData`, `Npc`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
+* Bad examples: `DATA for my game`, `NPC`, `Inventory-Item`, `BusinessesSuccess%`, `_peoples`, `2022data`, `I%$#§!hateSQL`
+
+Tables/Columns:
+* **PRIMARY KEY** column is named **Id** (configurable, since it's hotly debated)
+* **FOREIGN KEY** columns are named **{ForeignTableName}Id** (example: "SpellBookPageId")
+* Junction/Association/Join/XRef/... Table setup for many-to-many relation:
+ * has two columns, both form a PRIMARY KEY CONSTRAINT, each is a FOREIGN KEY to another table (either the same or two separate tables)
+ * => in C# these FKs will each become a `List<ForeignTableName>` in their respective foreign table's classes, and no class is generated for the junction table itself since junctions don't need a C# representation other than the two Lists "pointing to each other's types"
+
+# Generating SQL from CSharp Scripts
 
 It is worth mentioning that all of the design guidelines work both ways, ie the SQL generation from scripts adheres to the conventions below.
 
@@ -18,18 +31,6 @@ Generating SQL from C# adheres to these rules:
  * Note: a field of type `List<Item>` can optionally be added on the `Inventory` class to complete the one-to-many association
 * two tables T1 and T2, each having a field of either type `List<T1>` and `List<T2>` form a many-to-many relationship
  * in SQL this creates a junction (associative, join, xref, ..) table which contains only two columns forming a PRIMARY KEY CONSTRAINT and both being FOREIGN KEY to the respective table's Id columns
-
-# Database Naming Guidelines
-General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers**, ideally conforming to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
-* Good examples: `GameData`, `Npc`, `InventoryItem`, `SpellBookPage`, `UserAccountLog`
-* Bad examples: `DATA for my game`, `NPC`, `Inventory-Item`, `BusinessesSuccess%`, `_peoples`, `2022data`, `I%$#§!hateSQL`
-
-Tables/Columns:
-* **PRIMARY KEY** column is named **Id** (configurable, since it's hotly debated)
-* **FOREIGN KEY** columns are named **{ForeignTableName}Id** (example: "SpellBookPageId")
-* Junction/Association/Join/XRef/... Table setup for many-to-many relation:
- * has two columns, both form a PRIMARY KEY CONSTRAINT, each is a FOREIGN KEY to another table (either the same or two separate tables)
- * => in C# these FKs will each become a `List<ForeignTableName>` in their respective foreign table's classes, and no class is generated for the junction table itself since junctions don't need a C# representation other than the two Lists "pointing to each other's types"
 
 # C# Usage Guidelines
 ## Options for schema-generated C# classes:
