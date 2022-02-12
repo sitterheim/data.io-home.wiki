@@ -5,7 +5,7 @@ Conventions which data.io assumes when working with row-based data / databases. 
 The whole idea of applying conventions to make working with data(bases) easier for game development comes from:
 
 * my background as a game developer, specifically being a database designer/programmer for AA(A) games
-* understanding that game devs use perhaps 10% of the functionality of a SQL database (unless of course you run an MMO ...)
+* understanding that game devs use perhaps 10% of the functionality of a SQL database (unless you run an MMO ...)
 * my experiences with Hibernate, which was both blessing and a MAJOR headache with a steep learning curve ([not unlike Houdini](https://forums.odforce.net/uploads/monthly_2018_10/download_20181011_122039.jpg.8c332e92ad50ea000d18fb25b40c9c77.jpg))
 * SQLite-net (SQLite.cs)
   * requires you to attribute fields to tell it "which is what" even though most of it could be implied
