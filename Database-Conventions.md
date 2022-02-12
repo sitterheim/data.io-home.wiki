@@ -1,13 +1,17 @@
-Here's the conventions that data.io recommends when working with row-based data / databases. 
+Conventions which data.io assumes when working with row-based data / databases. Unless you specify otherwise.
+
+# Foreword
 
 The whole idea of applying conventions to make working with data(bases) easier for game development comes from:
 
-* my background as a game developer, specifically being a database designer/programmer/expert for the AAA games I worked on, and learning that we used maybe 10% of the functionality of MySQL but we still had to fight and hassle with all the things it brings to the table to support ENTERPRISE BUSINESS REQUIREMENTS that game developers simply don't have (unless of course you run an MMO ...)
-* my experiences with Hibernate, which was said to make things simpler and more reliable but was also required you to understand how it forms queries to avoid performance bottlenecks, besides being a MAJOR headache with a really, really steep learning curve ([not unlike Houdini](https://forums.odforce.net/uploads/monthly_2018_10/download_20181011_122039.jpg.8c332e92ad50ea000d18fb25b40c9c77.jpg))
-* even SQLite-net still requires you to attribute fields to tell it "which is what" even though it can be implied from its use
-* SQLite-net is extremely reflection-heavy and has issues on restricted platforms such as UWP and iOS, and requires properly choosing the storage location on other platforms
-* SQLite database files in my tests were twice as big (!) as the same data stored as JSON (single-line), with JSON even compressing better than SQLite, thus making it the preferred format for transmitting it to/from remote locations
-* but most of all: the Ruby on Rails doctrine, as in: [Convention over Configuration](https://rubyonrails.org/doctrine#:~:text=such%20going%20forward.-,Convention%20over%20Configuration,in%20areas%20that%20really%20matter.)
+* my background as a game developer, specifically being a database designer/programmer for AA(A) games
+* understanding that game devs use perhaps 10% of the functionality of a SQL database (unless of course you run an MMO ...)
+* my experiences with Hibernate, which was both blessing and a MAJOR headache with a steep learning curve ([not unlike Houdini](https://forums.odforce.net/uploads/monthly_2018_10/download_20181011_122039.jpg.8c332e92ad50ea000d18fb25b40c9c77.jpg))
+* SQLite-net (SQLite.cs)
+  * requires you to attribute fields to tell it "which is what" even though most of it could be implied
+  * is extremely reflection-heavy and restricted, ie you can't simply get raw values from "SELECT * FROM .."
+  * files are twice as big as the same data stored with flat JSON, and JSON even compresses better
+* the Ruby on Rails doctrine, as in: [Convention over Configuration](https://rubyonrails.org/doctrine#:~:text=such%20going%20forward.-,Convention%20over%20Configuration,in%20areas%20that%20really%20matter.)
 
 # Database Naming Guidelines
 General: use only **singular nouns** in **pascal-case** that are **valid C# identifiers** for Database (file), Table and Column names. Best to conform to [C# style guide](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions). Here's an [excellent article about database naming conventions](https://stackoverflow.com/a/4703155).
