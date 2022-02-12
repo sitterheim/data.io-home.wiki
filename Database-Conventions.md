@@ -11,6 +11,7 @@ The whole idea of applying conventions to make working with data(bases) easier f
   * requires you to attribute fields to tell it "which is what" even though most of it could be implied
   * is extremely reflection-heavy and restricted, ie you can't simply get raw values from "SELECT * FROM .."
   * files are twice as big as the same data stored with flat JSON, and JSON even compresses better
+  * data editing is a pain in any SQLite tool, and so is synching data to/from spreadsheets via CSV
 * the Ruby on Rails doctrine, as in: [Convention over Configuration](https://rubyonrails.org/doctrine#:~:text=such%20going%20forward.-,Convention%20over%20Configuration,in%20areas%20that%20really%20matter.)
 
 # Database Naming Guidelines
