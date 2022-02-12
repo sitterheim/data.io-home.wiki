@@ -7,7 +7,7 @@ As a game developer you really only need those "one-to-many" relations, and very
 data.io takes on the task to change the way (game) developers work with databases by being able to seemlessly transform data from one representation / storage format into another, freeing you from the all-too common questions like:
 - Should I use a SQL database or JSON or CSV spreadsheet files for my game data?
 - How do I correctly set up a junction table?
-- Why is SQL giving me this error 'near (' ?
+- Why is SQL giving me these cryptic "syntax error near (" messages?
 
 Just use data.io and see which way lets you best enter and edit your data, and which storage format works best on what platform (hey, UWP, yes, that's on you!). Runtime performance tests are planned so that you can run on the target device to see file sizes, memory usage, loading times and so on using YOUR data.
 
